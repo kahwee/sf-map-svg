@@ -192,25 +192,25 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.25.1",
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
-    "@storybook/addon-a11y": "10.6.5",
-    "@storybook/addon-docs": "10.6.5",
-    "@storybook/addon-vitest": "10.6.5",
-    "@storybook/html-vite": "10.6.5",
-    "@tanstack/charts": "1.2.1",
-    "@vitest/browser-playwright": "5.1.0",
-    "@vitest/coverage-v8": "5.1.0",
+    "@biomejs/biome": "2.6.9",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-docs": "10.6.9",
+    "@storybook/addon-vitest": "10.6.9",
+    "@storybook/html-vite": "10.6.9",
+    "@tanstack/charts": "1.5.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "@xmldom/xmldom": "^0.9.12",
-    "playwright": "^1.64.1",
+    "playwright": "^1.65.1",
     "polygon-clipping": "^0.15.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "10.6.5",
+    "storybook": "10.6.9",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5",
-    "vitest": "5.1.0"
+    "vite": "^8.4.0",
+    "vitest": "5.1.2"
   },
   "homepage": "https://kahwee.github.io/sf-map-svg/",
   "bugs": {

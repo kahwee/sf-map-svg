@@ -39,7 +39,7 @@ and release-proposal references use immutable commit pins with version comments.
 
 ## Greenkeeping
 
-The `bun` job reads Bun 1.4.4 from `.bun-version` and checks compiled ESM/JSON imports, static rendering, and projection. Node and pnpm still orchestrate the workflows; all build jobs install pinned Bun for source checking before TypeScript emission.
+The `bun` job reads Bun 1.4.5 from `.bun-version` and checks compiled ESM/JSON imports, static rendering, and projection. Node and pnpm still orchestrate the workflows; all build jobs install pinned Bun for source checking before TypeScript emission.
 
 The `browsers` job checks a production bundle in Chromium, Firefox, and WebKit at desktop and phone widths. It also records a 2,000-marker Chromium benchmark as an artifact. Timings describe that runner; they do not impose a hardware-independent performance threshold. Failed browser checks retain Playwright traces.
 

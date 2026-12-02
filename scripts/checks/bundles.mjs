@@ -11,7 +11,7 @@ async function bundle(entry) {
       write: false,
       minify: true,
       lib: { entry: new URL(entry, new URL('../../', import.meta.url)).pathname, formats: ['es'] },
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           entryFileNames: '[name].js',
           chunkFileNames: 'chunks/[name]-[hash].js',

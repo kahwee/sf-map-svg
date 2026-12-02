@@ -317,11 +317,11 @@ try {
             ),
       },
     ],
+    input: pages.map((page) => `website/${page.file}`),
     build: {
       outDir: '../pages-dist',
       emptyOutDir: true,
       chunkSizeWarningLimit: 1600,
-      rollupOptions: { input: pages.map((page) => `website/${page.file}`) },
     },
   });
 

@@ -81,7 +81,7 @@ If publishing fails, inspect the cause before retrying the existing tag through 
 Report the commit and remote state, checks, package version, publishing workflow, registry state, Pages deployment and live browser result as applicable. Distinguish prepared, pushed, published and deployed. A green package check or successful push is not publication evidence. Later site-only commits may legitimately put `main` ahead of the latest release tag; compare a release tag to its reviewed release commit, not to every subsequent site update.
 
 
-The development package manager and Actions use pnpm 12.16.1. Biome 2.6.4 retains
+The development package manager and Actions use pnpm 12.25.1. Biome 2.6.9 retains
 the existing JavaScript/TypeScript/JSON checks; its newly supported Markdown and
 YAML formatters are disabled to preserve the established documentation and
 workflow formatting. Historical benchmark tool versions remain unchanged.
@@ -91,12 +91,11 @@ scoped suppression handles Biome's false positive for repeated grid area
 names; other grid declarations remain checked. Revisit this workaround when the
 upstream rule accepts the valid layout.
 
-The election explorer bundles TanStack Charts 1.2.1 from its published vanilla SVG API.
-Its JS/CSS budget is 40 KB gzip (37.78 KB measured with the chart/table view); other
-page budgets are unchanged. Charts use discrete cumulative steps and exact source
+The election explorer bundles TanStack Charts 1.5.0 from its published vanilla SVG API.
+Its JS/CSS budget is 40 KB gzip and is checked by `pnpm test:pages`. Charts use discrete cumulative steps and exact source
 observations. TanStack is a development dependency for the website bundle, not a
 runtime dependency of the published map package. Release API reference:
-https://github.com/TanStack/charts/tree/v1.2.1/docs .
+https://github.com/TanStack/charts/tree/v1.5.0/docs .
 
 Election code responsibilities:
 
