@@ -153,4 +153,4 @@ The package declarations are the exact type contract for your installed version.
 
 The generated `llms.txt` index links to Markdown documentation; `llms-full.txt` combines the guides and type contracts into one file. Both are built from the same package selected for the site. Local previews are labeled as working-tree docs. Released builds use the installed npm package's docs and declarations.
 
-See [API options](API.md), [worked examples](EXAMPLES.md), [consumer integration](consumer-integration.md), and [v3 migration](migration-v3.md).
+See [API options](API.md), [worked examples](EXAMPLES.md), [consumer integration](consumer-integration.md), and the migration guides for [v6](migration-v6.md), [v5](migration-v5.md), and [v3](migration-v3.md).

@@ -2,14 +2,9 @@
 
 Offline, self-contained San Francisco SVG maps. The package has no runtime dependencies. Geography is always an explicit import; the root entry does not bundle data.
 
-[Getting started](docs/developer-guide.md) · [API reference](docs/API.md) · [Design playground](https://kahwee.github.io/sf-map-svg/playground.html) · [Live examples](https://kahwee.github.io/sf-map-svg/examples.html) · [Storybook source](stories/) · [Geographic sources](SOURCES.md) · [v3 migration](docs/migration-v3.md)
+[Getting started](docs/developer-guide.md) · [API reference](docs/API.md) · [Design playground](https://kahwee.github.io/sf-map-svg/playground.html) · [Live examples](https://kahwee.github.io/sf-map-svg/examples.html) · [Storybook source](stories/) · [Geographic sources](SOURCES.md) · [Upgrade to v6](docs/migration-v6.md)
 
 [Map preview](https://github.com/kahwee/sf-map-svg/blob/main/docs/map-preview.png) · 2,000-marker screencasts: [desktop](https://github.com/kahwee/sf-map-svg/blob/main/docs/media/markers-2000-desktop.webm), [390 px phone](https://github.com/kahwee/sf-map-svg/blob/main/docs/media/markers-2000-phone.webm). [Screenshots and capture instructions](https://github.com/kahwee/sf-map-svg/blob/main/docs/media/README.md) show zoom, viewport culling, clustering, label updates, and selection from the complete catalog. These recordings illustrate behavior; frame timings are reported below.
-
-## Upgrading to v5
-
-Version 5.0.0 standardizes coordinate tuples and controller reset behavior.
-Read the [migration guide](docs/migration-v5.md) before upgrading from v4.
 
 ## Install
 
@@ -19,15 +14,24 @@ pnpm add @kahwee/sf-map-svg
 
 Node 24+ is required for server rendering. Browser maps need a DOM and a bundler that supports JSON imports.
 
-Upgrading from v3 to v4: update your Node runtime to 24 or newer. The map API, browser requirements, rendering, and animations are unchanged.
+## Upgrade an existing map to v6
+
+From v5, move static map switches such as `bartStations` into `layers` and styling such as `theme` into `appearance`. For interactive guides, use `createGuideController` or `mountGuideController`. Mount the controller’s `.element` and call `destroy()` when the view closes. [v6 migration examples](docs/migration-v6.md)
+
+From v4, first convert marker positions to `[longitude, latitude]` and review the camera reset changes. [v5 migration guide](docs/migration-v5.md)
 
 ## Static SVG
 
 ```ts
-import { renderMap } from '@kahwee/sf-map-svg';
+import { writeFile } from 'node:fs/promises';
+import { renderMap } from '@kahwee/sf-map-svg/static';
 import { staticMapData } from '@kahwee/sf-map-svg/data/static';
 
-const { svg, project, viewBox } = renderMap(staticMapData, { year: 2022, layers: { landmarks: true, bartStations: true } });
+const { svg } = renderMap(staticMapData, {
+  year: 2022,
+  layers: { landmarks: true, bartStations: true },
+});
+await writeFile('san-francisco.svg', svg);
 ```
 
 `renderMap(data, options)` returns SVG markup and matching projection helpers. `/data/static` includes the complete static map without interactive lookup collections. Small maps can compose selected JSON exports from `/data/*` and pass them as `StaticMapData`. `getLayerPaths(data, options)` returns fitted geographic paths without SVG markup.
