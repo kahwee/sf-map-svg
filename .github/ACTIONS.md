@@ -31,15 +31,15 @@ and release-proposal references use immutable commit pins with version comments.
 | [actions/checkout](https://github.com/actions/checkout) | `v7.0.1` | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
 | [actions/configure-pages](https://github.com/actions/configure-pages) | `v6.0.0` | `45bfe0192ca1faeb007ade9deae92b16b8254a0d` |
 | [actions/deploy-pages](https://github.com/actions/deploy-pages) | `v5.0.1` | `368f82528645a54fb793d4d04e342629a3f51346` |
-| [actions/setup-node](https://github.com/actions/setup-node) | `v7.1.0` | `949feb2413d6458794dcd2491c4babbbce0c15c1` |
+| [actions/setup-node](https://github.com/actions/setup-node) | `v7.2.0` | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` |
 | [actions/upload-artifact](https://github.com/actions/upload-artifact) | `v7.0.2` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
-| [actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) | `v5.0.0` | `fc324d3547104276b827a68afc52ff2a11cc49c9` |
+| [actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) | `v5.0.1` | `184611a949513b20f61dfa428290541c8711cfdf` |
 | [oven-sh/setup-bun](https://github.com/oven-sh/setup-bun) | `v2.2.0` | `0c5077e51419868618aeaa5fe8019c62421857d6` |
-| [pnpm/action-setup](https://github.com/pnpm/action-setup) | `v6.1.0` | `ea17c68df8912ef543352723c149a84f56e3d413` |
+| [pnpm/action-setup](https://github.com/pnpm/action-setup) | `v6.1.1` | `73e46992e05b19abd31f2f3c20e0e7370d762115` |
 
 ## Greenkeeping
 
-The `bun` job reads Bun 1.4.5 from `.bun-version` and checks compiled ESM/JSON imports, static rendering, and projection. Node and pnpm still orchestrate the workflows; all build jobs install pinned Bun for source checking before TypeScript emission.
+The `bun` job reads Bun 1.5.0 from `.bun-version` and checks compiled ESM/JSON imports, static rendering, and projection. Node and pnpm still orchestrate the workflows; all build jobs install pinned Bun for source checking before TypeScript emission.
 
 The `browsers` job checks a production bundle in Chromium, Firefox, and WebKit at desktop and phone widths. It also records a 2,000-marker Chromium benchmark as an artifact. Timings describe that runner; they do not impose a hardware-independent performance threshold. Failed browser checks retain Playwright traces.
 

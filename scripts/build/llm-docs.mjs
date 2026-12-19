@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = 'https://kahwee.github.io/sf-map-svg/';
@@ -27,7 +27,7 @@ export async function buildLlmDocs(packageRoot, { released = false } = {}) {
     const markdown = await readFile(join(packageRoot, source), 'utf8');
     const linked = markdown.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, href) => {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(href)) return match;
-      return `[${text}](${repository}${join(dirname(source), href)})`;
+      return `[${text}](${repository}${posix.join(dirname(source), href)})`;
     });
     files.set(target, `<!-- Generated from ${source}; ${label}. -->\n\n${linked.trim()}\n`);
     entries.push({ target, title });
@@ -43,7 +43,7 @@ export async function buildLlmDocs(packageRoot, { released = false } = {}) {
     contracts.push(`### ${path}\n\n\`\`\`ts\n${content.trim()}\n\`\`\``);
     for (const [, dependency] of content.matchAll(/(?:from\s*|import\s*)['"](\.[^'"]+)['"]/g)) {
       if (!dependency.endsWith('.js')) continue;
-      await declaration(join(dirname(path), dependency.replace(/\.js$/, '.d.ts')));
+      await declaration(posix.join(dirname(path), dependency.replace(/\.js$/, '.d.ts')));
     }
   }
   for (const entry of Object.values(pkg.exports)) {

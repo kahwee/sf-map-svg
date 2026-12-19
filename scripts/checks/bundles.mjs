@@ -1,7 +1,8 @@
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
 
-const root = new URL('../../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../../', import.meta.url));
 async function bundle(entry) {
   const result = await build({
     configFile: false,
@@ -10,7 +11,10 @@ async function bundle(entry) {
     build: {
       write: false,
       minify: true,
-      lib: { entry: new URL(entry, new URL('../../', import.meta.url)).pathname, formats: ['es'] },
+      lib: {
+        entry: fileURLToPath(new URL(entry, new URL('../../', import.meta.url))),
+        formats: ['es'],
+      },
       rolldownOptions: {
         output: {
           entryFileNames: '[name].js',
